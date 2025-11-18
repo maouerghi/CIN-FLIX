@@ -1,6 +1,6 @@
-#  MyFilm - Plateforme de Gestion et Recommandation de Films
+#  CINEFLIX - Plateforme de Gestion et Recommandation de Films
 
-MyFilm  est une application web développée en **ASP.NET Core Blazor**, qui permet aux utilisateurs d'explorer, rechercher, organiser et ajouter leurs films préférés à une liste de favoris. L'application intègre également un **système de recommandation basé sur le profil utilisateur** et l'historique d'interaction.
+CINEFLIX est une application web développée en **ASP.NET Core Blazor**, qui permet aux utilisateurs d'explorer, rechercher, organiser et ajouter leurs films préférés à une liste de favoris. L'application intègre également un **système de recommandation basé sur le profil utilisateur** et l'historique d'interaction.
 
 
 ##  **Fonctionnalités Principales**

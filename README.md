@@ -1,93 +1,145 @@
-# CINÉFLIX
+# 🎥 MyFilm - Plateforme de Gestion et Recommandation de Films
+
+MyFilm  est une application web développée en **ASP.NET Core Blazor**, qui permet aux utilisateurs d'explorer, rechercher, organiser et ajouter leurs films préférés à une liste de favoris. L'application intègre également un **système de recommandation basé sur le profil utilisateur** et l'historique d'interaction.
 
 
+## 🚀 **Fonctionnalités Principales**
 
-## Getting started
+### 🎬 **Exploration et Gestion des Films**
+- Affichage dynamique des films disponibles (avec affichage de l'affiche, du titre, du genre, de l'année et du score IMDb).
+- Recherche avancée via filtres (genre, année, score IMDb).
+- Consultation des détails d’un film avec un lien vers IMDb.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+### ⭐ **Gestion des Favoris**
+- Ajout et suppression de films à la liste de favoris d'un utilisateur.
+- Affichage des films favoris dans une section dédiée.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+### 🎯 **Système de Recommandation**
+L'algorithme de **recommandation personnalisé** utilise :
+- **L'historique d’interaction de l’utilisateur** : Les films ajoutés en favoris et leur genre influencent les recommandations.
+- **Le filtrage collaboratif** : Comparaison avec des utilisateurs ayant des préférences similaires.
+- **Le score de similarité** : Calcul basé sur les genres préférés et les films regardés.
 
-## Add your files
+### 🔐 **Authentification et Gestion des Utilisateurs**
+- Inscription et connexion sécurisée via **JWT Token**.
+- Différents rôles utilisateur (**Admin, User**).
+- Gestion des utilisateurs pour l’administrateur.
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+### 📦 **Seed de la Base de Données**
+- Lors du premier démarrage, des **films et utilisateurs fictifs** sont ajoutés pour permettre de tester immédiatement l’application.
+- Génération des données à partir de l’**API OMDb**.
 
+
+##  **Installation et Déploiement**
+
+### 1️ **Cloner le Projet**
+```sh
+git clone 
+cd filmit https://gitlab.com/service_web_asp.net/filmit.git
+
+
+### 2️ **Installer les dépendances**
+Assurez-vous d'avoir **.NET 6 ou supérieur** installé. Puis, exécutez :
+```sh
+dotnet restore
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/mayssawarghi389/cineflix.git
-git branch -M main
-git push -uf origin main
+
+### 3️ **Configurer la Base de Données**
+L’application utilise **Entity Framework Core** et **SQLite**. Pour appliquer les migrations et générer la base de données :
+```sh
+dotnet ef database update
 ```
 
-## Integrate with your tools
+### 4 **Lancer l’Application**
+```sh
+dotnet run
 
-- [ ] [Set up project integrations](https://gitlab.com/mayssawarghi389/cineflix/-/settings/integrations)
+L’application sera accessible sur **http://localhost:5000/**.
 
-## Collaborate with your team
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+##  **Technologies et Bibliothèques Utilisées**
 
-## Test and Deploy
+| Composant | Technologie |
+|-----------|------------|
+| Frontend  | Blazor WebAssembly |
+| Backend   | ASP.NET Core Web API |
+| Base de Données | SQLite avec Entity Framework Core |
+| Authentification | JWT Token |
+| Recommandations | Algorithmes de filtrage collaboratif |
+| API Externe | OMDb API pour récupérer les informations de films |
+| Sécurité | ASP.NET Identity, Middleware Auth |
 
-Use the built-in continuous integration in GitLab.
+---
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+##  **Liste des Packages Nécessaires**
+Avant de compiler, installez ces bibliothèques :
 
-***
+dotnet add package Microsoft.AspNetCore.Identity
+dotnet add package Microsoft.AspNetCore.Authentication.JwtBearer
+dotnet add package Microsoft.EntityFrameworkCore.Sqlite
+dotnet add package CsvHelper
+dotnet add package System.Text.Json
+dotnet add package System.Net.Http.Json
+dotnet add package Newtonsoft.Json
 
-# Editing this README
+# Packages pour Machine Learning avec ML.NET
+dotnet add package Microsoft.ML
+dotnet add package Microsoft.ML.Data
+dotnet add package Microsoft.ML.Recommender
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+# Packages pour manipuler les CSV et gérer les données
+dotnet add package CsvHelper
+dotnet add package Microsoft.Data.Analysis
+dotnet add package System.Data.SQLite
+dotnet add package MathNet.Numerics
 
-## Suggestions for a good README
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+---
 
-## Name
-Choose a self-explaining name for your project.
+## 🛠 **Architecture du Projet**
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+filmit/
+│── Backend/
+│   ├── Controllers/          # API Controllers (Films, Utilisateurs, Favoris)
+│   ├── Models/               # Modèles de données (Film, User, Favorite, Recommendation)
+│   ├── Services/             # Services de gestion (Films, Favoris, Utilisateurs, Recommandations)
+│   ├── Data/                 # Configuration Entity Framework
+│   ├── SeedData.cs           # Fichier pour ajouter des données de test au lancement
+│   ├── appsettings.json      # Configuration de la BDD et API OMDb
+│── Frontend/
+│   ├── Components/           # Composants Blazor
+│   ├── Pages/                # Pages principales (Films, Favoris, Suggestions)
+│   ├── Services/             # Services HTTP pour communiquer avec l'API
+│   ├── wwwroot/              # Fichiers CSS/Images
+│── README.md                 # Documentation (ce fichier)
+```
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+---
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+##  **Fonctionnement du Système de Recommandation**
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+L'algorithme analyse :
+1. **Les genres favoris de l'utilisateur** en fonction des films qu'il a ajoutés à ses favoris.
+2. **La similarité avec d'autres utilisateurs** qui ont des goûts similaires.
+3. **Un score de pertinence** est calculé pour recommander des films adaptés.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+##  **Améliorations Futures**
+ **Filtrage par acteurs et réalisateurs**  
+ **Ajout d'un système de notation des films**  
+ **Recommandations basées sur la popularité globale**  
+ **Déploiement sur Azure ou AWS**  
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+---
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+##  **Contribuer au Projet**
+ **Vous souhaitez améliorer MyFilm ?
+Clonez le repo, ajoutez vos fonctionnalités et faites une PR !
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+git checkout -b feature/nom-fonctionnalite
+git commit -m "Ajout de la fonctionnalité X"
+git push origin feature/nom-fonctionnalite
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
 
-## License
-For open source projects, say how it is licensed.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.

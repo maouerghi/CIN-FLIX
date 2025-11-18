@@ -1,31 +1,31 @@
-# 🎥 MyFilm - Plateforme de Gestion et Recommandation de Films
+#  MyFilm - Plateforme de Gestion et Recommandation de Films
 
 MyFilm  est une application web développée en **ASP.NET Core Blazor**, qui permet aux utilisateurs d'explorer, rechercher, organiser et ajouter leurs films préférés à une liste de favoris. L'application intègre également un **système de recommandation basé sur le profil utilisateur** et l'historique d'interaction.
 
 
-## 🚀 **Fonctionnalités Principales**
+##  **Fonctionnalités Principales**
 
-### 🎬 **Exploration et Gestion des Films**
+###  **Exploration et Gestion des Films**
 - Affichage dynamique des films disponibles (avec affichage de l'affiche, du titre, du genre, de l'année et du score IMDb).
 - Recherche avancée via filtres (genre, année, score IMDb).
 - Consultation des détails d’un film avec un lien vers IMDb.
 
-### ⭐ **Gestion des Favoris**
+###  **Gestion des Favoris**
 - Ajout et suppression de films à la liste de favoris d'un utilisateur.
 - Affichage des films favoris dans une section dédiée.
 
-### 🎯 **Système de Recommandation**
+###  **Système de Recommandation**
 L'algorithme de **recommandation personnalisé** utilise :
 - **L'historique d’interaction de l’utilisateur** : Les films ajoutés en favoris et leur genre influencent les recommandations.
 - **Le filtrage collaboratif** : Comparaison avec des utilisateurs ayant des préférences similaires.
 - **Le score de similarité** : Calcul basé sur les genres préférés et les films regardés.
 
-### 🔐 **Authentification et Gestion des Utilisateurs**
+###  **Authentification et Gestion des Utilisateurs**
 - Inscription et connexion sécurisée via **JWT Token**.
 - Différents rôles utilisateur (**Admin, User**).
 - Gestion des utilisateurs pour l’administrateur.
 
-### 📦 **Seed de la Base de Données**
+###  **Seed de la Base de Données**
 - Lors du premier démarrage, des **films et utilisateurs fictifs** sont ajoutés pour permettre de tester immédiatement l’application.
 - Génération des données à partir de l’**API OMDb**.
 
